@@ -24,7 +24,7 @@ class PredictionResponse(BaseModel):
 class PredictionLogItem(BaseModel):
     id: int
     created_at: str
-    #employee_id_ref: str | None
+    employee_id_ref: str | None
     api_key_masked: str
     attrition_prediction: str
     resign_probability: float

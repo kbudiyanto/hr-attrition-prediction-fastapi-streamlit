@@ -76,9 +76,13 @@ def predict(
     )
 
 
-@app.get("/predictions", response_model=list[PredictionLogItem], dependencies=[Depends(verify_api_key)])
-def predictions(limit: int = Query(default=50, ge=1, le=500)):
-    return get_predictions(limit=limit)
+@app.get(
+    "/predictions",
+    response_model=list[PredictionLogItem],
+    dependencies=[Depends(verify_api_key)],
+)
+def predictions(limit: int = Query(default=1000, ge=1, le=5000)):
+  return get_predictions(limit=limit)
 
 
 @app.get("/api/dashboard-data", dependencies=[Depends(verify_api_key)])
@@ -260,4 +264,7 @@ def get_jobrole_matrix():
     return {"matrix": matrix_rows}    
     
     
+
+
+
     
